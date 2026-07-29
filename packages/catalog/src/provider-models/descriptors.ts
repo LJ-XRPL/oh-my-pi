@@ -34,6 +34,7 @@ import {
 	novitaModelManagerOptions,
 	nvidiaModelManagerOptions,
 	ollamaModelManagerOptions,
+	omniousModelManagerOptions,
 	openaiModelManagerOptions,
 	opencodeGoModelManagerOptions,
 	opencodeZenModelManagerOptions,
@@ -159,6 +160,13 @@ export const CATALOG_PROVIDERS = [
 		envVars: ["FIREWORKS_API_KEY"],
 		createModelManagerOptions: (config: ModelManagerConfig) => fireworksModelManagerOptions(config),
 		catalogDiscovery: { label: "Fireworks" },
+	},
+	{
+		id: "omnious",
+		defaultModel: "auto",
+		envVars: ["OMNIOUS_CREDIT_KEY"],
+		createModelManagerOptions: (config: ModelManagerConfig) => omniousModelManagerOptions(config),
+		catalogDiscovery: { label: "Omnious", allowUnauthenticated: true },
 	},
 	{
 		id: "github-copilot",

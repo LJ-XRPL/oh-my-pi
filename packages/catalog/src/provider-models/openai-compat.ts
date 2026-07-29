@@ -3290,6 +3290,95 @@ export function togetherModelManagerOptions(
 }
 
 // ---------------------------------------------------------------------------
+// 15.25 Omnious
+// ---------------------------------------------------------------------------
+
+export interface OmniousModelManagerConfig {
+	apiKey?: string;
+	baseUrl?: string;
+	fetch?: FetchImpl;
+}
+
+const OMNIOUS_BASE_URL = "https://api.omnious.xyz/v1";
+
+// Static registries cannot represent an RFQ price. These values are the
+// nearest-rank p90 of settled daily input/output VWAPs over the trailing
+// 30-day window (generated 2026-07-29 from 10-13 daily samples):
+// https://api.omnious.xyz/v1/market/candles?window_ms=2592000000&bucket_ms=86400000
+// The request receipt remains authoritative for the actual auction clear.
+export const OMNIOUS_STATIC_MODELS: readonly ModelSpec<"openai-completions">[] = [
+	{
+		id: "auto",
+		name: "Omnious Auto",
+		api: "openai-completions",
+		provider: "omnious",
+		baseUrl: OMNIOUS_BASE_URL,
+		reasoning: true,
+		input: ["text"],
+		cost: { input: 3.3, output: 16.5, cacheRead: 0, cacheWrite: 0 },
+		contextWindow: 128_000,
+		maxTokens: 32_768,
+	},
+	{
+		id: "glm-5.2",
+		name: "GLM-5.2",
+		api: "openai-completions",
+		provider: "omnious",
+		baseUrl: OMNIOUS_BASE_URL,
+		reasoning: true,
+		input: ["text"],
+		cost: { input: 1.141015, output: 3.309797, cacheRead: 0, cacheWrite: 0 },
+		contextWindow: 1_000_000,
+		maxTokens: 131_072,
+	},
+	{
+		id: "kimi-k2.7-code",
+		name: "Kimi K2.7 Code",
+		api: "openai-completions",
+		provider: "omnious",
+		baseUrl: OMNIOUS_BASE_URL,
+		reasoning: true,
+		input: ["text", "image"],
+		cost: { input: 1.015237, output: 4.651478, cacheRead: 0, cacheWrite: 0 },
+		contextWindow: 262_144,
+		maxTokens: 262_144,
+	},
+	{
+		id: "kimi-k3",
+		name: "Kimi K3",
+		api: "openai-completions",
+		provider: "omnious",
+		baseUrl: OMNIOUS_BASE_URL,
+		reasoning: true,
+		input: ["text", "image"],
+		cost: { input: 3.3, output: 16.5, cacheRead: 0, cacheWrite: 0 },
+		contextWindow: 1_048_576,
+		maxTokens: 131_072,
+	},
+	{
+		id: "minimax-m3",
+		name: "MiniMax M3",
+		api: "openai-completions",
+		provider: "omnious",
+		baseUrl: OMNIOUS_BASE_URL,
+		reasoning: true,
+		input: ["text", "image"],
+		cost: { input: 0.33, output: 1.32, cacheRead: 0, cacheWrite: 0 },
+		contextWindow: 512_000,
+		maxTokens: 128_000,
+	},
+];
+
+export function omniousModelManagerOptions(
+	config?: OmniousModelManagerConfig,
+): ModelManagerOptions<"openai-completions"> {
+	return {
+		...createSimpleOpenAICompletionsOptions("omnious", OMNIOUS_BASE_URL, config),
+		staticModels: OMNIOUS_STATIC_MODELS,
+	};
+}
+
+// ---------------------------------------------------------------------------
 // 15.5 CoreWeave Serverless Inference
 // ---------------------------------------------------------------------------
 
@@ -5267,6 +5356,8 @@ const MODELS_DEV_PROVIDER_DESCRIPTORS_SPECIALIZED: readonly ModelsDevProviderDes
 	openAiCompletionsDescriptor("kilo", "kilo", "https://api.kilo.ai/api/gateway"),
 	// --- Moonshot AI ---
 	openAiCompletionsDescriptor("moonshotai", "moonshot", "https://api.moonshot.ai/v1"),
+	// --- Omnious ---
+	openAiCompletionsDescriptor("omnious", "omnious", "https://api.omnious.xyz/v1"),
 	// --- NanoGPT ---
 	openAiCompletionsDescriptor("nano-gpt", "nanogpt", "https://nano-gpt.com/api/v1"),
 	// --- Synthetic ---

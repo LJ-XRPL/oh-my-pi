@@ -103,6 +103,7 @@ Each provider has one or more environment variables that supply a key when no st
 | `siliconflow-cn` | `SILICONFLOW_CN_API_KEY` |
 | `fireworks` | `FIREWORKS_API_KEY` |
 | `together` | `TOGETHER_API_KEY` |
+| `omnious` | `OMNIOUS_CREDIT_KEY` |
 | `nvidia` | `NVIDIA_API_KEY` |
 | `huggingface` | `HUGGINGFACE_HUB_TOKEN`, then `HF_TOKEN` |
 | `moonshot` | `MOONSHOT_API_KEY` |
@@ -134,6 +135,17 @@ Each provider has one or more environment variables that supply a key when no st
 | `llama.cpp` | `LLAMA_CPP_API_KEY` (only when the server requires auth) |
 
 OAuth-backed providers such as `anthropic`, `github-copilot`, `cursor`, `ollama-cloud`, `qwen-portal`, `kimi-code`, `xai-oauth`, `wafer-serverless`, `google-gemini-cli`, and `google-antigravity` are normally reached through `/login` rather than an environment variable. See [Environment variables](./environment-variables.md) for search-tool and configuration variables not listed here.
+
+### Omnious live-market recipe
+
+Create a wallet-approved credit key on the [Omnious integrations page](https://www.omnious.xyz/integrations?side=customer), then either run `/login omnious` and paste it or export it:
+
+```sh
+export OMNIOUS_CREDIT_KEY='vk_...'
+omp --provider omnious --model auto
+```
+
+`auto` lets the live market select an eligible model and provider for each request. Static prices in the bundled catalog are a trailing-30-day p90 snapshot for display; the receipt is authoritative for the auction price actually paid.
 
 ### `.env` discovery and precedence
 

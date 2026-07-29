@@ -40,6 +40,7 @@ import { novitaProvider } from "./novita";
 import { nvidiaProvider } from "./nvidia";
 import { ollamaProvider } from "./ollama";
 import { ollamaCloudProvider } from "./ollama-cloud";
+import { omniousProvider } from "./omnious";
 import { openaiProvider } from "./openai";
 import { openaiCodexProvider } from "./openai-codex";
 import { openaiCodexDeviceProvider } from "./openai-codex-device";
@@ -141,6 +142,7 @@ const ALL = [
 	parallelProvider,
 	ollamaProvider,
 	ollamaCloudProvider,
+	omniousProvider,
 	lmStudioProvider,
 	llamaCppProvider,
 	vllmProvider,
